@@ -128,7 +128,7 @@ html{scroll-behavior:smooth}
 <div style="position: absolute; left: -24px; bottom: 32px; width: min(340px, 90%); background: #0D1A3A; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; box-shadow: 0 18px 40px rgba(13,26,58,.25)">
 <div style="display: flex; height: 5px"><span style="flex: 1; background: #1E8FD6"></span><span style="flex: 1; background: #34A24A"></span><span style="flex: 1; background: #E8772E"></span></div>
 <div style="padding: 18px 20px">
-<div style="display: flex; justify-content: space-between; gap: 12px; letter-spacing: 0.12em; color: #8E9AB8; margin-bottom: 12px"><span style="white-space: nowrap">DEPLOYMENT BRIEF</span><span id="shift" aria-live="off"><span class="dot"></span><span id="shiftTxt">ON DUTY</span></span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; letter-spacing: 0.12em; color: #8E9AB8; margin-bottom: 12px"><span style="white-space: nowrap">DEPLOYMENT BRIEF</span><span id="shift"><span class="dot" aria-hidden="true"></span>ON DUTY</span></div>
 <a class="brief" href="#svc-security"><span>Gate &amp; perimeter</span><span style="color: #F08A3E">Security <span class="arr" aria-hidden="true">→</span></span></a>
 <a class="brief" href="#svc-housekeeping"><span>Floors &amp; washrooms</span><span style="color: #F08A3E">Housekeeping <span class="arr" aria-hidden="true">→</span></span></a>
 <a class="brief" href="#svc-gardening"><span>Lawns &amp; plantation</span><span style="color: #F08A3E">Landscaping <span class="arr" aria-hidden="true">→</span></span></a>
@@ -372,9 +372,6 @@ var links={};$$('.nl').forEach(function(a){links[a.dataset.sec]=a});
 var secObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('.nl').forEach(function(a){a.classList.remove('active')});var l=links[e.target.id];if(l)l.classList.add('active')}})},{rootMargin:'-45% 0px -50% 0px'});
 Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)secObs.observe(el)});
 
-/* shift clock (IST) */
-function tick(){var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());var h=parseInt(f,10);$('#shiftTxt').textContent=(h>=6&&h<18?'DAY':'NIGHT')+' · '+f+' IST'}
-tick();setInterval(tick,30000);
 
 /* brief rows cycle */
 var briefs=$$('.brief'),bi=0,bt=null,card=briefs[0]&&briefs[0].parentNode;
