@@ -58,16 +58,6 @@ html{scroll-behavior:smooth}
 .cbar{height:4px;background:#DAD6CC;margin-top:-12px}.cbar span{display:block;height:100%;width:100%;background:#E06A1F;transition:width .3s}
 .js .crow{transition:opacity .45s,transform .45s}.js .crow:not(.on){opacity:.22;transform:translateX(-8px)}
 .js .rv{opacity:0;transform:translateY(28px)}.rv.in{opacity:1 !important;transform:none !important;transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
-#team:empty{display:none}
-.tlegend{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:#4A5573;margin-bottom:4px}
-.trow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid #E5E1D8}
-.step{display:flex;align-items:center;border:1.5px solid #0D1A3A}
-.step button{width:44px;height:44px;border:0;background:#fff;font:600 20px 'IBM Plex Sans',sans-serif;color:#0D1A3A;cursor:pointer}.step button:hover{background:#F3F1EC}
-.step input{width:56px;height:44px;border:0;border-left:1.5px solid #0D1A3A;border-right:1.5px solid #0D1A3A;text-align:center;font:600 16px 'IBM Plex Mono',monospace;color:#0D1A3A;-moz-appearance:textfield}
-.step input::-webkit-inner-spin-button{-webkit-appearance:none}
-#summary{background:#0D1A3A;color:#fff;padding:20px 22px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:1.7}
-#summary .sumh{color:#8E9AB8;letter-spacing:.12em;font-size:12px;margin-bottom:8px}#summary b{color:#F08A3E;font-weight:500}
-#sumBody .tot{border-top:1px solid #2A3A63;margin-top:8px;padding-top:8px}
 #fab{position:fixed;right:24px;bottom:24px;z-index:60;background:#E06A1F;color:#0D1A3A;font-weight:600;text-decoration:none;padding:0 22px;min-height:52px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(13,26,58,.28);transform:translateY(120px);transition:transform .35s}
 #fab.show{transform:none}
 #toTop{position:fixed;right:24px;bottom:88px;z-index:60;width:44px;height:44px;background:#0D1A3A;color:#fff;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -300,20 +290,11 @@ html{scroll-behavior:smooth}
 <form id="enq" style="flex: 1 1 560px; min-width: 0; background: #FFFFFF; padding: 48px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; height: 5px; margin: -48px -48px 8px"><span style="flex: 1; background: #1E8FD6"></span><span style="flex: 1; background: #34A24A"></span><span style="flex: 1; background: #E8772E"></span></div>
 <fieldset style="border: 0; margin: 0; padding: 0">
-<legend style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #4A5573; margin-bottom: 12px; padding: 0">1 · SERVICES NEEDED</legend>
+<legend style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #4A5573; margin-bottom: 12px; padding: 0">SERVICES NEEDED</legend>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <button type="button" class="chip" data-svc="Security" aria-pressed="true">Security</button><button type="button" class="chip" data-svc="Housekeeping" aria-pressed="false">Housekeeping</button><button type="button" class="chip" data-svc="Gardening &amp; landscaping" aria-pressed="false">Gardening &amp; landscaping</button><button type="button" class="chip" data-svc="Manpower" aria-pressed="false">Manpower</button>
 </div>
 </fieldset>
-<div id="team" aria-live="polite"></div>
-<fieldset style="border: 0; margin: 0; padding: 0">
-<legend style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #4A5573; margin-bottom: 12px; padding: 0">3 · SHIFT PATTERN</legend>
-<div style="display: flex; flex-wrap: wrap; gap: 10px" role="radiogroup" aria-label="Shift pattern">
-<button type="button" class="chip shiftc" role="radio" aria-checked="true" aria-pressed="true" data-shift="Day shift">Day shift</button><button type="button" class="chip shiftc" role="radio" aria-checked="false" aria-pressed="false" data-shift="Night shift">Night shift</button><button type="button" class="chip shiftc" role="radio" aria-checked="false" aria-pressed="false" data-shift="24×7 (rotating)">24×7 rotating</button>
-</div>
-</fieldset>
-<div id="summary" aria-live="polite"><div class="sumh">YOUR REQUIREMENT</div><div id="sumBody"></div></div>
-<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #4A5573; margin-bottom: -12px">4 · YOUR DETAILS</div>
 <div style="display: flex; flex-wrap: wrap; gap: 28px">
 <label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Your name<input class="field" type="text" name="name"></label>
 <label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Company<input class="field" type="text" name="company"></label>
@@ -324,7 +305,7 @@ html{scroll-behavior:smooth}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 28px">
 <label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Site location<input class="field" type="text" name="location" placeholder="e.g. Sriperumbudur SIPCOT"></label>
-<label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Start date<input class="field" type="date" name="start"></label>
+<label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Approx. headcount<input class="field" type="text" inputmode="numeric" name="headcount" placeholder="e.g. 10"></label>
 </div>
 <label style="font-size: 14px; font-weight: 500">Anything else we should know<textarea class="field" name="message" rows="3" style="resize: vertical"></textarea></label>
 <button class="btn" type="submit" style="align-self: flex-start; background: #0D1A3A; color: #FFFFFF; border: 0; font: 600 16px 'IBM Plex Sans', sans-serif; padding: 16px 28px; min-height: 52px; cursor: pointer">Send requirement</button>
@@ -388,29 +369,13 @@ function setC(n){cnt.textContent=n;fill.style.width=(n/12*100)+'%'}
 if(RM){rows.forEach(function(r){r.classList.add('on')})}else{setC(0);var done=false;
 new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;o.disconnect();rows.forEach(function(r,i){setTimeout(function(){r.classList.add('on');setC(i+1)},140*i)})}})},{threshold:.25}).observe(rows[0].parentNode)}
 
-/* requirement builder */
-var ROLE={'Security':'Security guards','Housekeeping':'Housekeeping staff','Gardening & landscaping':'Gardeners','Manpower':'Contract staff'};
-var counts={},shift='Day shift',team=$('#team'),form=$('#enq');
+/* enquiry form */
+var form=$('#enq');
 function picked(){return $$('.chip[data-svc]').filter(function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.dataset.svc})}
-function renderTeam(){var p=picked();team.innerHTML='';if(!p.length){summary();return}
- var lg=document.createElement('div');lg.className='tlegend';lg.textContent='2 · TEAM SIZE';team.appendChild(lg);
- p.forEach(function(sv){if(!counts[sv])counts[sv]=2;var r=document.createElement('div');r.className='trow';
-  r.innerHTML='<span style="font-weight:500">'+ROLE[sv]+'</span><span class="step"><button type="button" aria-label="Fewer '+ROLE[sv]+'">−</button><input type="number" min="1" max="999" inputmode="numeric" aria-label="Number of '+ROLE[sv]+'" value="'+counts[sv]+'"><button type="button" aria-label="More '+ROLE[sv]+'">+</button></span>';
-  var bs=r.querySelectorAll('button'),inp=r.querySelector('input');
-  function set(v){v=Math.max(1,Math.min(999,v|0||1));counts[sv]=v;inp.value=v;summary()}
-  bs[0].addEventListener('click',function(){set(counts[sv]-1)});bs[1].addEventListener('click',function(){set(counts[sv]+1)});inp.addEventListener('change',function(){set(inp.value)});
-  team.appendChild(r)});summary()}
-function lines(){var p=picked(),t=0,out=p.map(function(sv){t+=counts[sv];return counts[sv]+' × '+ROLE[sv]});return {p:p,t:t,out:out}}
-function summary(){var L=lines(),loc=(form.elements.location.value||'').trim(),st=form.elements.start.value,b=$('#sumBody');
- if(!L.p.length){b.innerHTML='Pick at least one service to build your team.';return}
- b.innerHTML=L.out.map(function(x){return '<div>'+x+'</div>'}).join('')+'<div class="tot">Total headcount: <b>'+L.t+'</b> · '+shift+(loc?'<br>Site: '+loc.replace(/</g,'&lt;'):'')+(st?'<br>Start: '+st:'')+'</div>'}
-$$('.chip[data-svc]').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');renderTeam()})});
-$$('.shiftc').forEach(function(b){b.addEventListener('click',function(){$$('.shiftc').forEach(function(x){x.setAttribute('aria-pressed','false');x.setAttribute('aria-checked','false')});b.setAttribute('aria-pressed','true');b.setAttribute('aria-checked','true');shift=b.dataset.shift;summary()})});
-['location','start'].forEach(function(n){form.elements[n].addEventListener('input',summary)});
-$$('.enq').forEach(function(a){a.addEventListener('click',function(){var c=$$('.chip[data-svc]').filter(function(b){return b.dataset.svc===a.dataset.pick})[0];if(c&&c.getAttribute('aria-pressed')!=='true'){c.setAttribute('aria-pressed','true');renderTeam()}})});
-renderTeam();
-form.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return (form.elements[n]&&form.elements[n].value)||''},L=lines();
- var body='REQUIREMENT\n'+L.out.join('\n')+'\nTotal headcount: '+L.t+'\nShift: '+shift+'\nSite location: '+g('location')+'\nStart date: '+g('start')+'\n\nCONTACT\nName: '+g('name')+'\nCompany: '+g('company')+'\nPhone: '+g('phone')+'\nEmail: '+g('email')+'\n\n'+g('message');
+$$('.chip[data-svc]').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')})});
+$$('.enq').forEach(function(a){a.addEventListener('click',function(){$$('.chip[data-svc]').forEach(function(b){if(b.dataset.svc===a.dataset.pick)b.setAttribute('aria-pressed','true')})})});
+form.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return (form.elements[n]&&form.elements[n].value)||''};
+ var body='Services: '+(picked().join(', ')||'-')+'\nApprox. headcount: '+g('headcount')+'\nSite location: '+g('location')+'\n\nName: '+g('name')+'\nCompany: '+g('company')+'\nPhone: '+g('phone')+'\nEmail: '+g('email')+'\n\n'+g('message');
  location.href='mailto:contact@tcsms.in?subject='+encodeURIComponent('Manpower requirement – '+(g('company')||g('name')||'website enquiry'))+'&body='+encodeURIComponent(body)});
 
 /* scroll-driven: header, fab, top */
