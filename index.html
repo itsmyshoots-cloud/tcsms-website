@@ -66,41 +66,40 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap}.grp[aria-hidden]{display:none}.js .rv,.js .crow:not(.on){opacity:1;transform:none}#shift .dot{animation:none}*{transition:none !important}}
 
 /* service details modal */
-.more{background:#0D1A3A;color:#fff;border:0;font:600 14px 'IBM Plex Sans',sans-serif;padding:0 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.more:hover{background:#B3500F}.more span{font-size:18px;line-height:1}
-.svc>div:first-child,.svc h3{cursor:pointer}
-#svcModal{border:0;padding:0;width:min(1120px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);background:#F3F1EC;color:#0D1A3A;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
-#svcModal::backdrop{background:rgba(13,26,58,.72);backdrop-filter:blur(3px)}
-#svcModal[open]{display:flex}
-.m-wrap{display:flex;flex-direction:column;width:100%;max-height:calc(100vh - 32px)}
-.m-top{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#0D1A3A;color:#8E9AB8;padding:0 8px 0 24px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;border-top:5px solid;border-image:linear-gradient(90deg,#1E8FD6 0 33.3%,#34A24A 33.3% 66.6%,#E8772E 66.6%) 1}
-.m-x{width:48px;height:48px;background:transparent;border:0;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}.m-x:hover{color:#F08A3E}
-.m-body{display:flex;flex-wrap:wrap;overflow-y:auto;flex:1;min-height:0}
-.m-media{flex:1 1 420px;min-width:0;background:#0D1A3A;min-height:320px;position:relative;display:flex}
-.m-media>*{width:100%;flex:1}.m-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svc{cursor:pointer;transition:transform .3s,box-shadow .3s;outline:none}
+.svc:hover,.svc:focus-visible{transform:translateY(-6px);box-shadow:0 22px 44px rgba(13,26,58,.14)}
+.svc:focus-visible{box-shadow:0 0 0 3px #E06A1F,0 22px 44px rgba(13,26,58,.14)}
+.svc>div:first-child{position:relative}
+.svc>div:first-child::after{content:"+";position:absolute;top:14px;right:14px;width:40px;height:40px;background:#0D1A3A;color:#fff;font:400 26px/40px 'IBM Plex Sans',sans-serif;text-align:center;transition:background .2s,transform .3s}
+.svc:hover>div:first-child::after{background:#E06A1F;color:#0D1A3A;transform:rotate(90deg)}
+#svcModal{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:transparent;overflow:hidden}
+#svcModal::backdrop{background:rgba(13,26,58,.78);backdrop-filter:blur(4px)}
+#svcModal[open]{display:block}
+.m-stage{height:100%;display:flex;align-items:center;justify-content:center;gap:24px;padding:24px;box-sizing:border-box}
+.m-card{position:relative;width:min(880px,100%);max-height:calc(100vh - 48px);overflow-y:auto;background:#F3F1EC;color:#0D1A3A;box-shadow:0 30px 80px rgba(0,0,0,.45);overscroll-behavior:contain}
+.m-x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:3;width:44px;height:44px;border:0;background:#0D1A3A;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}.m-x:hover{background:#E06A1F;color:#0D1A3A}
+.m-media{height:340px;background:#0D1A3A;position:relative;display:flex}
+.m-media>*{flex:1;width:100%}.m-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .m-media .ill{aspect-ratio:auto !important;height:100%}
-.m-text{flex:1 1 460px;min-width:0;padding:40px 44px 36px;box-sizing:border-box}
-.m-count{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:#B3500F}
-#mTitle{margin:12px 0 24px;font-family:'Archivo',sans-serif;font-stretch:72%;font-weight:800;font-size:clamp(34px,4vw,56px);line-height:.95;text-transform:uppercase}
-.m-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;color:#4A5573;padding-top:14px;border-top:1px solid #C9C4B8;margin:22px 0 10px}
-.m-vision{margin:0;font-family:'Archivo',sans-serif;font-stretch:88%;font-weight:600;font-size:20px;line-height:1.35}
-#mApproach p{margin:0 0 10px;color:#3A4562;font-size:16px}
+.m-stripe{display:flex;height:5px}.m-stripe span:nth-child(1){flex:1;background:#1E8FD6}.m-stripe span:nth-child(2){flex:1;background:#34A24A}.m-stripe span:nth-child(3){flex:1;background:#E8772E}
+.m-text{padding:36px 48px 44px}
+.m-count{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:#B3500F}
+#mTitle{margin:12px 0 22px;font-family:'Archivo',sans-serif;font-stretch:72%;font-weight:800;font-size:clamp(34px,4.6vw,58px);line-height:.95;text-transform:uppercase}
+.m-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;color:#4A5573;padding-top:14px;border-top:1px solid #C9C4B8;margin:24px 0 10px}
+.m-vision{margin:0;font-family:'Archivo',sans-serif;font-stretch:88%;font-weight:600;font-size:21px;line-height:1.35}
+#mApproach p{margin:0 0 12px;color:#3A4562;font-size:16.5px;line-height:1.7}
 .m-tags{display:flex;flex-wrap:wrap;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12px}.m-tags span{border:1px solid #C9C4B8;padding:6px 10px;background:#fff}
-.m-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px}
-#mEnq{background:#E06A1F;color:#0D1A3A;font-weight:600;text-decoration:none;padding:0 22px;min-height:50px;display:inline-flex;align-items:center;gap:10px}
+.m-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:32px}
+#mEnq{background:#E06A1F;color:#0D1A3A;font-weight:600;text-decoration:none;padding:0 22px;min-height:50px;display:inline-flex;align-items:center;gap:10px}#mEnq:hover{background:#B3500F;color:#fff}
 .m-call{font-weight:600;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
-.m-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border-top:1px solid #DAD6CC;padding:8px}
-.m-arr{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;background:transparent;border:1.5px solid #0D1A3A;color:#0D1A3A;font:500 14px 'IBM Plex Sans',sans-serif;cursor:pointer;max-width:40%}
-.m-arr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m-arr:hover{background:#0D1A3A;color:#fff}
-.m-dots{display:flex;gap:4px}
-.m-dots button{width:30px;height:44px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.m-dots button::before{content:"";width:22px;height:4px;background:#C9C4B8;transition:background .2s,width .2s}
-.m-dots button[aria-selected="true"]::before{background:#E06A1F;width:28px}
-.m-body.anim-next{animation:mIn .38s ease}.m-body.anim-prev{animation:mIn2 .38s ease}
-@keyframes mIn{from{opacity:0;transform:translateX(28px)}}@keyframes mIn2{from{opacity:0;transform:translateX(-28px)}}
+.m-arr{flex:0 0 56px;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,transform .2s}
+.m-arr:hover{background:#E06A1F;border-color:#E06A1F;color:#0D1A3A}.m-prev:hover{transform:translateX(-3px)}.m-next:hover{transform:translateX(3px)}
+.m-card.anim-next{animation:mIn .38s ease}.m-card.anim-prev{animation:mIn2 .38s ease}
+@keyframes mIn{from{opacity:0;transform:translateX(36px)}}@keyframes mIn2{from{opacity:0;transform:translateX(-36px)}}
 body.m-open{overflow:hidden}
-@media (max-width:760px){#svcModal{width:100vw;height:100vh;max-height:none;margin:0}.m-wrap{max-height:none;height:100%}.m-media{min-height:220px;flex-basis:100%}.m-text{padding:28px 22px}.m-arr span{display:none}.m-arr{padding:0 12px}}
-@media (prefers-reduced-motion:reduce){.m-body.anim-next,.m-body.anim-prev{animation:none}}
+@media (max-width:760px){.m-stage{padding:12px 8px;gap:0}.m-card{max-height:calc(100vh - 24px)}.m-media{height:220px}.m-text{padding:26px 22px 32px}
+.m-arr{position:fixed;top:50%;z-index:5;width:44px;height:44px;flex-basis:44px;margin-top:-22px;background:rgba(13,26,58,.85);border-color:rgba(255,255,255,.6)}.m-prev{left:4px}.m-next{right:4px}}
+@media (prefers-reduced-motion:reduce){.m-card.anim-next,.m-card.anim-prev,.svc{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -187,7 +186,7 @@ body.m-open{overflow:hidden}
 <div style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #B3500F">01</span><h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase">Security Services</h3></div>
 <p style="margin: 0; color: #3A4562; font-size: 15.5px">Trained, disciplined guards who protect people, property and assets through vigilance and responsible supervision — round the clock.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px"><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Gate &amp; access control</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Patrol &amp; night watch</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Visitor &amp; vehicle logs</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Supervised shifts</span></div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: auto"><button type="button" class="more" aria-haspopup="dialog">View details <span aria-hidden="true">+</span></button><a class="enq" data-pick="Security" href="#contact" style="color: #B3500F;">Enquire for security <span aria-hidden="true">→</span></a></div>
+<a class="enq" data-pick="Security" href="#contact" style="color: #B3500F;; margin-top: auto">Enquire for security <span aria-hidden="true">→</span></a>
 </div>
 </article>
 
@@ -197,7 +196,7 @@ body.m-open{overflow:hidden}
 <div style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #B3500F">02</span><h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase">Housekeeping &amp; Cafeteria</h3></div>
 <p style="margin: 0; color: #3A4562; font-size: 15.5px">Clean, hygienic workplaces and well-run cafeterias — dedicated housekeeping professionals and skilled cafeteria staff serving hygienic, nutritious food.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px"><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Office &amp; floor care</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Washroom hygiene</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Cafeteria &amp; pantry</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Food service staff</span></div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: auto"><button type="button" class="more" aria-haspopup="dialog">View details <span aria-hidden="true">+</span></button><a class="enq" data-pick="Housekeeping &amp; cafeteria" href="#contact" style="color: #B3500F;">Enquire for housekeeping <span aria-hidden="true">→</span></a></div>
+<a class="enq" data-pick="Housekeeping &amp; cafeteria" href="#contact" style="color: #B3500F;; margin-top: auto">Enquire for housekeeping <span aria-hidden="true">→</span></a>
 </div>
 </article>
 
@@ -207,7 +206,7 @@ body.m-open{overflow:hidden}
 <div style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #B3500F">03</span><h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase">Gardening &amp; Landscaping</h3></div>
 <p style="margin: 0; color: #3A4562; font-size: 15.5px">Healthy, attractive and sustainable green spaces — from daily lawn care to plantation and full landscape upkeep.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px"><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Lawn maintenance</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Plantation</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Horticultural care</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Landscape upkeep</span></div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: auto"><button type="button" class="more" aria-haspopup="dialog">View details <span aria-hidden="true">+</span></button><a class="enq" data-pick="Gardening &amp; landscaping" href="#contact" style="color: #B3500F;">Enquire for landscaping <span aria-hidden="true">→</span></a></div>
+<a class="enq" data-pick="Gardening &amp; landscaping" href="#contact" style="color: #B3500F;; margin-top: auto">Enquire for landscaping <span aria-hidden="true">→</span></a>
 </div>
 </article>
 
@@ -217,7 +216,7 @@ body.m-open{overflow:hidden}
 <div style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #B3500F">04</span><h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase">Manpower Solutions</h3></div>
 <p style="margin: 0; color: #3A4562; font-size: 15.5px">Contract staffing and manpower outsourcing for any operational need — recruited, trained, supervised and paid in full compliance with labour law.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px"><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Helpers &amp; loaders</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Production &amp; warehouse</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Office &amp; front desk</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Site supervisors</span></div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: auto"><button type="button" class="more" aria-haspopup="dialog">View details <span aria-hidden="true">+</span></button><a class="enq" data-pick="Manpower" href="#contact" style="color: #B3500F;">Enquire for manpower <span aria-hidden="true">→</span></a></div>
+<a class="enq" data-pick="Manpower" href="#contact" style="color: #B3500F;; margin-top: auto">Enquire for manpower <span aria-hidden="true">→</span></a>
 </div>
 </article>
 
@@ -238,7 +237,7 @@ body.m-open{overflow:hidden}
 <div style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #B3500F">05</span><h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase">Payroll Management</h3></div>
 <p style="margin: 0; color: #3A4562; font-size: 15.5px">Accurate, confidential payroll — salary processing, statutory deductions, tax calculations, payslips, attendance tracking and reports, with salaries disbursed on time.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px"><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Salary processing</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Payslip generation</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Attendance tracking</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Payroll reports</span></div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: auto"><button type="button" class="more" aria-haspopup="dialog">View details <span aria-hidden="true">+</span></button><a class="enq" data-pick="Payroll" href="#contact" style="color: #B3500F;">Enquire for payroll <span aria-hidden="true">→</span></a></div>
+<a class="enq" data-pick="Payroll" href="#contact" style="color: #B3500F;; margin-top: auto">Enquire for payroll <span aria-hidden="true">→</span></a>
 </div>
 </article>
 
@@ -253,7 +252,7 @@ body.m-open{overflow:hidden}
 <div style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #B3500F">06</span><h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase">EPFO &amp; ESI Compliance</h3></div>
 <p style="margin: 0; color: #3A4562; font-size: 15.5px">End-to-end EPF and ESI compliance — registrations, monthly contributions, ECR preparation and filing, challans, employee KYC and inspection support.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px"><span style="border: 1px solid #C9C4B8; padding: 6px 10px">EPF &amp; ESI registration</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">ECR filing &amp; challans</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Employee KYC</span><span style="border: 1px solid #C9C4B8; padding: 6px 10px">Inspection support</span></div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: auto"><button type="button" class="more" aria-haspopup="dialog">View details <span aria-hidden="true">+</span></button><a class="enq" data-pick="EPFO &amp; ESI" href="#contact" style="color: #B3500F;">Enquire for compliance <span aria-hidden="true">→</span></a></div>
+<a class="enq" data-pick="EPFO &amp; ESI" href="#contact" style="color: #B3500F;; margin-top: auto">Enquire for compliance <span aria-hidden="true">→</span></a>
 </div>
 </article>
 
@@ -384,12 +383,14 @@ body.m-open{overflow:hidden}
 </section>
 
 <dialog id="svcModal" aria-labelledby="mTitle">
-<div class="m-wrap">
-<div class="m-top"><span class="m-tag">ONE TRUST | BEST SERVICES | ENDLESS COMMITMENT</span><button type="button" class="m-x" id="mClose" aria-label="Close details"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div class="m-body" id="mBody">
+<div class="m-stage">
+<button type="button" class="m-arr m-prev" id="mPrev" aria-label="Previous service"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<article class="m-card" id="mBody" tabindex="-1">
+<button type="button" class="m-x" id="mClose" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="m-media" id="mMedia"></div>
+<div class="m-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="m-text">
-<div class="m-count"><span id="mNum">01</span> / 06 · OUR SERVICES</div>
+<div class="m-count"><span id="mNum">01</span> / 06 &nbsp;·&nbsp; ONE TRUST | BEST SERVICES | ENDLESS COMMITMENT</div>
 <h2 id="mTitle">Security Services</h2>
 <div class="m-lbl">VISION</div>
 <p class="m-vision" id="mVision"></p>
@@ -397,14 +398,10 @@ body.m-open{overflow:hidden}
 <div id="mApproach"></div>
 <div class="m-lbl">WHAT'S COVERED</div>
 <div id="mTags" class="m-tags"></div>
-<div class="m-cta"><a class="btn" id="mEnq" href="#contact">Enquire for this service <span aria-hidden="true">→</span></a><a class="m-call" href="tel:+919840845067">Call +91 98408 45067</a></div>
+<div class="m-cta"><a id="mEnq" href="#contact">Enquire for this service <span aria-hidden="true">→</span></a><a class="m-call" href="tel:+919840845067">Call +91 98408 45067</a></div>
 </div>
-</div>
-<div class="m-nav">
-<button type="button" class="m-arr" id="mPrev" aria-label="Previous service"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="mPrevName"></span></button>
-<div class="m-dots" id="mDots" role="tablist" aria-label="Services"></div>
-<button type="button" class="m-arr" id="mNext" aria-label="Next service"><span id="mNextName"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-</div>
+</article>
+<button type="button" class="m-arr m-next" id="mNext" aria-label="Next service"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 </dialog>
 <a id="fab" href="#contact" aria-hidden="true" tabindex="-1">Request manpower <span aria-hidden="true">→</span></a>
@@ -476,8 +473,6 @@ form.addEventListener('submit',function(e){e.preventDefault();var g=function(n){
 /* service details modal */
 var SVC=[{"id": "svc-security", "title": "Security Services", "pick": "Security", "vision": "To become a trusted and leading integrated facility and manpower solutions provider, recognized for excellence, reliability and professionalism.", "approach": ["We aspire to create safer, cleaner, greener and more efficient working environments by delivering quality services, empowering people and building lasting partnerships with our clients."]}, {"id": "svc-housekeeping", "title": "Housekeeping & Cafeteria Services", "pick": "Housekeeping & cafeteria", "vision": "To become a trusted and leading provider of Housekeeping and Cafeteria Services, recognized for maintaining high standards of cleanliness, hygiene, food quality, safety and professionalism.", "approach": ["We aspire to create cleaner, healthier and more welcoming environments through dedicated housekeeping professionals, skilled cafeteria staff, effective supervision, modern cleaning practices and quality food service management. Our commitment is to deliver hygienic, nutritious and satisfying cafeteria services alongside reliable and efficient housekeeping solutions.", "Our goal is to exceed client expectations by providing customized, cost-effective and high-quality services while building long-lasting relationships based on trust, transparency, customer satisfaction and service excellence."]}, {"id": "svc-gardening", "title": "Gardening & Landscaping Services", "pick": "Gardening & landscaping", "vision": "To become a trusted and leading gardening and landscaping service provider, recognized for creativity, quality, reliability and excellence in maintaining beautiful, healthy and sustainable green spaces.", "approach": ["We aspire to transform outdoor spaces into attractive, refreshing and environmentally friendly environments through professional gardening, landscaping, lawn maintenance, plantation and horticultural care.", "With our young, dynamic and dedicated team, we are committed to promoting greener surroundings, enhancing natural beauty and delivering customized solutions that exceed our clients' expectations."]}, {"id": "svc-manpower", "title": "Manpower Support Services", "pick": "Manpower", "vision": "To become a trusted and leading provider of skilled, semi-skilled and unskilled manpower solutions, recognized for excellence, reliability, professionalism and workforce management.", "approach": ["We aspire to empower businesses across industries by providing the right people with the right skills for the right roles.", "Through our young, dynamic and dedicated team, we strive to deliver quality manpower solutions, support operational excellence and build long-lasting partnerships with our clients."]}, {"id": "svc-payroll", "title": "Payroll Management Services", "pick": "Payroll", "vision": "To become a trusted and leading payroll management service provider, recognized for accuracy, efficiency, transparency, and excellence in delivering comprehensive payroll solutions that support business growth and employee satisfaction.", "approach": ["We aspire to simplify and streamline payroll operations by providing reliable salary processing, employee compensation management, statutory compliance, tax calculations, payslip generation, attendance tracking, and payroll reporting.", "With our skilled and dedicated team, we are committed to ensuring timely salary disbursements, maintaining data confidentiality, minimizing payroll errors, and delivering customized payroll management solutions that exceed our clients' expectations."]}, {"id": "svc-epfo", "title": "EPFO & ESI Compliance Services", "pick": "EPFO & ESI", "vision": "To become a trusted and leading provider of EPFO and ESI compliance services, recognized for accuracy, transparency, reliability, and excellence in managing employee statutory benefits and regulatory requirements.", "approach": ["We aspire to simplify statutory compliance by providing comprehensive EPF and ESI registration, monthly contribution calculations, ECR preparation and filing, challan generation, payment assistance, employee registration, KYC updates, and compliance documentation.", "With our experienced and dedicated team, we are committed to ensuring timely filings, maintaining accurate records, supporting statutory inspections, and helping businesses meet all applicable EPFO and ESIC regulations efficiently while delivering reliable and customized compliance solutions."]}];
 var dlg=$('#svcModal'),mi=0,lastFocus=null;
-var dots=$('#mDots');
-SVC.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',d.title);b.addEventListener('click',function(){show(i,i>mi?1:-1)});dots.appendChild(b)});
 function svcCard(i){return document.getElementById(SVC[i].id)}
 function show(i,dir){mi=(i+SVC.length)%SVC.length;var d=SVC[mi],c=svcCard(mi);
  $('#mNum').textContent=('0'+(mi+1)).slice(-2);$('#mTitle').textContent=d.title;$('#mVision').textContent=d.vision;
@@ -485,22 +480,21 @@ function show(i,dir){mi=(i+SVC.length)%SVC.length;var d=SVC[mi],c=svcCard(mi);
  var tg=$('#mTags');tg.innerHTML='';$$('span',c.querySelector('div[style*="padding: 28px"] > div[style*="flex-wrap"]')).forEach(function(x){var t=document.createElement('span');t.textContent=x.textContent;tg.appendChild(t)});
  var md=$('#mMedia');md.innerHTML='';md.appendChild(c.firstElementChild.cloneNode(true));var im=md.querySelector('img');if(im){im.loading='eager';im.parentNode.style.cssText=''}
  $('#mEnq').dataset.pick=d.pick;
- $('#mPrevName').textContent=SVC[(mi-1+SVC.length)%SVC.length].title.replace(' Services','');
- $('#mNextName').textContent=SVC[(mi+1)%SVC.length].title.replace(' Services','');
- $$('button',dots).forEach(function(b,k){b.setAttribute('aria-selected',k===mi)});
- var body=$('#mBody');body.scrollTop=0;if(dir&&!RM){body.classList.remove('anim-next','anim-prev');void body.offsetWidth;body.classList.add(dir>0?'anim-next':'anim-prev')}}
-function openM(i){lastFocus=document.activeElement;show(i,0);if(!dlg.open){dlg.showModal();document.body.classList.add('m-open')}$('#mNext').focus()}
+
+ var body=$('#mBody');body.scrollTop=0;$('#mPrev').setAttribute('aria-label','Previous: '+SVC[(mi-1+SVC.length)%SVC.length].title);$('#mNext').setAttribute('aria-label','Next: '+SVC[(mi+1)%SVC.length].title);if(dir&&!RM){body.classList.remove('anim-next','anim-prev');void body.offsetWidth;body.classList.add(dir>0?'anim-next':'anim-prev')}}
+function openM(i){lastFocus=document.activeElement;show(i,0);if(!dlg.open){dlg.showModal();document.body.classList.add('m-open')}$('#mBody').focus({preventScroll:true})}
 function closeM(){if(dlg.open)dlg.close()}
 dlg.addEventListener('close',function(){document.body.classList.remove('m-open');if(lastFocus&&lastFocus.focus)lastFocus.focus()});
 $('#mClose').addEventListener('click',closeM);
-dlg.addEventListener('click',function(e){if(e.target===dlg)closeM()});
+dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.classList.contains('m-stage'))closeM()});
 $('#mPrev').addEventListener('click',function(){show(mi-1,-1)});$('#mNext').addEventListener('click',function(){show(mi+1,1)});
 dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();show(mi+1,1)}else if(e.key==='ArrowLeft'){e.preventDefault();show(mi-1,-1)}});
 var tx=null,ty=null;dlg.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 dlg.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){show(mi+(dx<0?1:-1),dx<0?1:-1)}tx=null},{passive:true});
 $('#mEnq').addEventListener('click',function(){var pk=this.dataset.pick;$$('.chip[data-svc]').forEach(function(b){if(b.dataset.svc===pk)b.setAttribute('aria-pressed','true')});closeM()});
-SVC.forEach(function(d,i){var c=svcCard(i);c.querySelector('.more').addEventListener('click',function(){openM(i)});
- c.firstElementChild.addEventListener('click',function(){openM(i)});c.querySelector('h3').addEventListener('click',function(){openM(i)})});
+SVC.forEach(function(d,i){var c=svcCard(i);c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-haspopup','dialog');c.setAttribute('aria-label',d.title+' — view details');
+ c.addEventListener('click',function(e){if(e.target.closest('.enq'))return;openM(i)});
+ c.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();openM(i)}})});
 $$('a[href^="#svc-"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);var i=SVC.findIndex(function(d){return d.id===id});if(i>-1){e.preventDefault();openM(i)}})});
 /* scroll-driven: header, fab, top */
 var fab=$('#fab'),top=$('#toTop'),hero=$('#top'),contact=$('#contact'),inContact=false;
