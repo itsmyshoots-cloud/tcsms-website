@@ -101,6 +101,7 @@ body.m-open{overflow:hidden}
 .m-arr{position:fixed;top:50%;z-index:5;width:44px;height:44px;flex-basis:44px;margin-top:-22px;background:rgba(13,26,58,.85);border-color:rgba(255,255,255,.6)}.m-prev{left:4px}.m-next{right:4px}}
 @media (prefers-reduced-motion:reduce){.m-card.anim-next,.m-card.anim-prev,.svc{animation:none;transition:none}}
 .svc{scroll-margin-top:110px}.svc.flash{animation:flash 1.8s ease}@keyframes flash{0%,40%{box-shadow:0 0 0 4px #E06A1F,0 22px 44px rgba(13,26,58,.14)}100%{box-shadow:0 0 0 0 rgba(224,106,31,0)}}
+#formMsg:empty{display:none}#formMsg{padding:14px 16px;font-size:15px;margin-top:-8px}#formMsg.ok{background:#EAF6EE;color:#1E5E30}#formMsg.err{background:#FDECEA;color:#8A1F11}#formMsg a{color:inherit;font-weight:600}#sendBtn[disabled]{opacity:.7;cursor:wait}
 </style>
 </head>
 <body>
@@ -350,19 +351,21 @@ body.m-open{overflow:hidden}
 </div>
 </fieldset>
 <div style="display: flex; flex-wrap: wrap; gap: 28px">
-<label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Your name<input class="field" type="text" name="name"></label>
+<label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Your name *<input class="field" type="text" name="name" required autocomplete="name"></label>
 <label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Company<input class="field" type="text" name="company"></label>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 28px">
-<label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Phone<input class="field" type="tel" name="phone"></label>
-<label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Email<input class="field" type="email" name="email"></label>
+<label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Phone *<input class="field" type="tel" name="phone" required autocomplete="tel" inputmode="tel"></label>
+<label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Email<input class="field" type="email" name="email" autocomplete="email"></label>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 28px">
 <label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Site location<input class="field" type="text" name="location" placeholder="e.g. Sriperumbudur SIPCOT"></label>
 <label style="flex: 1 1 220px; font-size: 14px; font-weight: 500">Approx. headcount<input class="field" type="text" inputmode="numeric" name="headcount" placeholder="e.g. 10"></label>
 </div>
 <label style="font-size: 14px; font-weight: 500">Anything else we should know<textarea class="field" name="message" rows="3" style="resize: vertical"></textarea></label>
-<button class="btn" type="submit" style="align-self: flex-start; background: #0D1A3A; color: #FFFFFF; border: 0; font: 600 16px 'IBM Plex Sans', sans-serif; padding: 16px 28px; min-height: 52px; cursor: pointer">Send requirement</button>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
+<button class="btn" id="sendBtn" type="submit" style="align-self: flex-start; background: #0D1A3A; color: #FFFFFF; border: 0; font: 600 16px 'IBM Plex Sans', sans-serif; padding: 16px 28px; min-height: 52px; cursor: pointer">Send requirement</button>
+<div id="formMsg" role="status" aria-live="polite"></div>
 </form>
 </div>
 </section>
@@ -450,9 +453,21 @@ var form=$('#enq');
 function picked(){return $$('.chip[data-svc]').filter(function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.dataset.svc})}
 $$('.chip[data-svc]').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')})});
 $$('.enq').forEach(function(a){a.addEventListener('click',function(){$$('.chip[data-svc]').forEach(function(b){if(b.dataset.svc===a.dataset.pick)b.setAttribute('aria-pressed','true')})})});
-form.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return (form.elements[n]&&form.elements[n].value)||''};
+var FORM_ENDPOINT='https://formsubmit.co/ajax/contact@tcsms.in';
+form.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return ((form.elements[n]&&form.elements[n].value)||'').trim()};
+ var msg=$('#formMsg'),btn=$('#sendBtn');
+ if(g('_honey'))return;
+ var subject='Website enquiry – '+(picked().join(', ')||'General')+' – '+(g('company')||g('name'));
  var body='Services: '+(picked().join(', ')||'-')+'\nApprox. headcount: '+g('headcount')+'\nSite location: '+g('location')+'\n\nName: '+g('name')+'\nCompany: '+g('company')+'\nPhone: '+g('phone')+'\nEmail: '+g('email')+'\n\n'+g('message');
- location.href='mailto:contact@tcsms.in?subject='+encodeURIComponent('Manpower requirement – '+(g('company')||g('name')||'website enquiry'))+'&body='+encodeURIComponent(body)});
+ var mailto='mailto:contact@tcsms.in?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ var data={'Name':g('name'),'Company':g('company'),'Phone':g('phone'),'Email':g('email'),'Services needed':picked().join(', ')||'-','Approx. headcount':g('headcount'),'Site location':g('location'),'Message':g('message'),_subject:subject,_template:'table',_captcha:'false'};
+ if(g('email'))data._replyto=g('email');
+ btn.disabled=true;var label=btn.textContent;btn.textContent='Sending…';msg.className='';msg.textContent='';
+ fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+ .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
+ .then(function(res){if(res.ok&&(res.j.success===true||res.j.success==='true')){msg.className='ok';msg.textContent='Thank you — your requirement has been sent to contact@tcsms.in. Our team will get back to you shortly.';form.reset();$$('.chip[data-svc]').forEach(function(b,k){b.setAttribute('aria-pressed',k===0?'true':'false')})}else{throw new Error((res.j&&res.j.message)||'failed')}})
+ .catch(function(){msg.className='err';msg.innerHTML='We couldn’t send this automatically. <a href="'+mailto.replace(/"/g,'&quot;')+'">Email it to contact@tcsms.in</a> or call <a href="tel:+919840845067">+91 98408 45067</a>.'})
+ .then(function(){btn.disabled=false;btn.textContent=label})});
 
 
 /* service details modal */
