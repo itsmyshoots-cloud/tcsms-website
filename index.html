@@ -100,6 +100,8 @@ body.m-open{overflow:hidden}
 @media (max-width:760px){.m-stage{padding:12px 8px;gap:0}.m-card{max-height:calc(100vh - 24px)}.m-media{height:220px}.m-text{padding:26px 22px 32px}
 .m-arr{position:fixed;top:50%;z-index:5;width:44px;height:44px;flex-basis:44px;margin-top:-22px;background:rgba(13,26,58,.85);border-color:rgba(255,255,255,.6)}.m-prev{left:4px}.m-next{right:4px}}
 @media (prefers-reduced-motion:reduce){.m-card.anim-next,.m-card.anim-prev,.svc{animation:none;transition:none}}
+.svc{scroll-margin-top:110px}.svc.flash{animation:flash 1.8s ease}@keyframes flash{0%,40%{box-shadow:0 0 0 4px #E06A1F,0 22px 44px rgba(13,26,58,.14)}100%{box-shadow:0 0 0 0 rgba(224,106,31,0)}}
+#svc-epfo>.ill>div:first-child{padding-right:46px}#svc-payroll>.ill{justify-content:flex-start;padding-left:28px}
 </style>
 </head>
 <body>
@@ -495,7 +497,10 @@ $('#mEnq').addEventListener('click',function(){var pk=this.dataset.pick;$$('.chi
 SVC.forEach(function(d,i){var c=svcCard(i);c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-haspopup','dialog');c.setAttribute('aria-label',d.title+' — view details');
  c.addEventListener('click',function(e){if(e.target.closest('.enq'))return;openM(i)});
  c.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();openM(i)}})});
-$$('a[href^="#svc-"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);var i=SVC.findIndex(function(d){return d.id===id});if(i>-1){e.preventDefault();openM(i)}})});
+$$('a[href^="#svc-"]:not(.brief)').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);var i=SVC.findIndex(function(d){return d.id===id});if(i>-1){e.preventDefault();openM(i)}})});
+/* brief rows: scroll to the service card and highlight it */
+$$('a.brief').forEach(function(a){a.addEventListener('click',function(e){var c=document.getElementById(a.getAttribute('href').slice(1));if(!c)return;e.preventDefault();
+ c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');setTimeout(function(){c.focus({preventScroll:true})},RM?0:600)})});
 /* scroll-driven: header, fab, top */
 var fab=$('#fab'),top=$('#toTop'),hero=$('#top'),contact=$('#contact'),inContact=false;
 new IntersectionObserver(function(es){inContact=es[0].isIntersecting;onScroll()},{threshold:.15}).observe(contact);
